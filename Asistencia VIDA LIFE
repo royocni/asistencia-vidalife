@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Control de Asistencia VIDA LIFE INTERNATIONAL</title>
+  <style>
+    :root {
+      --rojo: #c8102e;
+      --rojo-oscuro: #990a22;
+      --azul: #0b2d6b;
+      --azul-claro: #1849a3;
+      --blanco: #ffffff;
+      --gris-fondo: #f3f6fb;
+      --gris-borde: #d6dfed;
+      --texto: #162238;
+      --texto-suave: #556582;
+      --exito-bg: #e7f6ed;
+      --exito-txt: #146c38;
+      --error-bg: #fdeaea;
+      --error-txt: #a61b1b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--gris-fondo);
+      color: var(--texto);
+      min-height: 100vh;
+      padding: 14px;
+    }
+
+    .app {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--azul) 0%, var(--azul-claro) 65%, var(--rojo) 100%);
+      color: var(--blanco);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 8px 22px rgba(11, 45, 107, 0.18);
+      border-bottom: 4px solid var(--rojo);
+      margin-bottom: 14px;
+    }
+
+    .logo-box {
+      width: 110px;
+      height: 110px;
+      min-width: 110px;
+      background: var(--blanco);
+      border-radius: 10px;
+      padding: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+    }
+
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transform: scale(1.25);
+    }
+
+    .logo-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .header-info h1 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      line-height: 1.25;
+      text-transform: uppercase;
+    }
+
+    .header-info p {
+      font-size: 0.82rem;
+      opacity: 0.92;
+      margin-top: 4px;
+    }
+
+    .reloj-bar {
+      background: var(--blanco);
+      border: 1px solid var(--gris-borde);
+      border-left: 5px solid var(--rojo);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .hora-actual {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--azul);
+    }
+
+    .fecha-actual {
+      font-size: 0.85rem;
+      color: var(--texto-suave);
+      font-weight: 600;
+    }
+
+    .card {
+      background: var(--blanco);
+      border: 1px solid var(--gris-borde);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--azul);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--gris-fondo);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-title span.tag-rojo {
+      background: var(--rojo);
+      color: var(--blanco);
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--texto);
+      margin-bottom: 5px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid var(--gris-borde);
+      border-radius: 10px;
+      font-size: 0.96rem;
+      color: var(--texto);
+      background: #fafcff;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus,
+    input[type="password"]:focus,
+    select:focus {
+      border-color: var(--azul-claro);
+      background: var(--blanco);
+    }
+
+    .ficha-usuario {
+      background: #f4f7fc;
+      border: 1px solid var(--gris-borde);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .ficha-fila {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 5px 0;
+      border-bottom: 1px dashed #dce5f2;
+      font-size: 0.88rem;
+    }
+
+    .ficha-fila:last-child {
+      border-bottom: none;
+    }
+
+    .ficha-etiqueta {
+      color: var(--texto-suave);
+      font-weight: 600;
+    }
+
+    .ficha-valor {
+      color: var(--azul);
+      font-weight: 800;
+      text-align: right;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.2s, background 0.2s;
+    }
+
+    button:active {
+      transform: scale(0.99);
+    }
+
+    button:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-azul {
+      background: var(--azul);
+      color: var(--blanco);
+    }
+
+    .btn-azul:hover {
+      background: var(--azul-claro);
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .top-acciones {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-salir {
+      background: #eef2f8;
+      color: var(--azul);
+      padding: 7px 11px;
+      font-size: 0.8rem;
+      border: 1px solid var(--gris-borde);
+    }
+
+    .alerta {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: none;
+      line-height: 1.35;
+    }
+
+    .alerta.ok {
+      display: block;
+      background: var(--exito-bg);
+      color: var(--exito-txt);
+      border: 1px solid #b6e3c6;
+    }
+
+    .alerta.err {
+      display: block;
+      background: var(--error-bg);
+      color: var(--error-txt);
+      border: 1px solid #f4bcbc;
+    }
+
+    .privacidad-nota {
+      font-size: 0.78rem;
+      color: var(--texto-suave);
+      margin-bottom: 10px;
+    }
+
+    .tabla-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid var(--gris-borde);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      min-width: 440px;
+    }
+
+    th {
+      background: var(--azul);
+      color: var(--blanco);
+      text-align: left;
+      padding: 10px;
+      font-weight: 700;
+    }
+
+    td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--gris-borde);
+      color: var(--texto);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8faff;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .badge-entrada {
+      background: #e3efff;
+      color: var(--azul);
+    }
+
+    .badge-salida {
+      background: #ffe5ea;
+      color: var(--rojo);
+    }
+
+    .vacio {
+      text-align: center;
+      color: var(--texto-suave);
+      padding: 18px 10px;
+      font-size: 0.88rem;
+    }
+
+    .oculto {
+      display: none;
+    }
+
+    .ayuda-demo {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: var(--texto-suave);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="logo-box">
+        <img
+          id="companyLogo"
+          src="https://www.image2url.com/r2/default/images/1796253289503-8851a3bf-d3b7-421e-b26d-e586d39b559f.png"
+          alt="Logo VIDA LIFE INTERNATIONAL"
+          onerror="activarRespaldoLogo()"
+        />
+        <svg id="logoFallback" class="logo-fallback" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M32 4L54 13V30C54 45.5 44.6 56.8 32 61C19.4 56.8 10 45.5 10 30V13L32 4Z" fill="#0b2d6b" stroke="#c8102e" stroke-width="3"/>
+          <path d="M29 18H35V29H46V35H35V46H29V35H18V29H29V18Z" fill="#ffffff"/>
+        </svg>
+      </div>
+      <div class="header-info">
+        <h1>Control de Asistencia VIDA LIFE INTERNATIONAL</h1>
+        <p>Acceso con clave personal y registro de asistencia</p>
+      </div>
+    </header>
+
+    <div class="reloj-bar">
+      <div>
+        <div class="fecha-actual" id="fechaActual">Cargando fecha...</div>
+        <div class="hora-actual" id="horaActual">--:--:--</div>
+      </div>
+      <div class="fecha-actual" id="estadoGpsSilencioso">GPS listo al marcar</div>
+    </div>
+
+    <!-- PANTALLA 1: INGRESO POR CLAVE PERSONAL -->
+    <section class="card" id="pantallaClave">
+      <div class="card-title">
+        <span>Ingreso de Personal</span>
+        <span class="tag-rojo">Clave</span>
+      </div>
+
+      <form id="formClave">
+        <div class="form-group">
+          <label for="clavePersonal">Ingresa tu clave personal</label>
+          <input
+            type="password"
+            id="clavePersonal"
+            name="clavePersonal"
+            placeholder="Ej. VL1001"
+            autocomplete="off"
+            required
+          />
+          <div class="ayuda-demo">
+            Claves de prueba configuradas: <strong>VL1001</strong>, <strong>VL1002</strong>, <strong>VL1003</strong> (edítalas en <code>PERSONAL_AUTORIZADO</code> dentro del script).
+          </div>
+        </div>
+
+        <button type="submit" class="btn-azul btn-full" id="btnIngresarClave">
+          Ingresar al Registro
+        </button>
+      </form>
+
+      <div id="alertaClave" class="alerta" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- PANTALLA 2: MARCACIÓN CON DATOS DEL TRABAJADOR -->
+    <section class="card oculto" id="pantallaMarcacion">
+      <div class="top-acciones">
+        <div class="card-title" style="margin-bottom:0; padding-bottom:0; border-bottom:none; flex:1;">
+          <span>Marcar Asistencia</span>
+          <span class="tag-rojo" id="badgeCodigo">COD: --</span>
+        </div>
+        <button type="button" class="btn-salir" id="btnCambiarClave">Cambiar clave</button>
+      </div>
+
+      <div class="ficha-usuario">
+        <div class="ficha-fila">
+          <span class="ficha-etiqueta">Apellidos y nombres:</span>
+          <span class="ficha-valor" id="datoNombre">--</span>
+        </div>
+        <div class="ficha-fila">
+          <span class="ficha-etiqueta">DNI / Carnet de Extranjería:</span>
+          <span class="ficha-valor" id="datoDocumento">--</span>
+        </div>
+        <div class="ficha-fila">
+          <span class="ficha-etiqueta">Código de personal:</span>
+          <span class="ficha-valor" id="datoCodigo">--</span>
+        </div>
+      </div>
+
+      <form id="formAsistencia">
+        <div class="form-group">
+          <label for="tipoMarcacion">Selecciona si es Entrada o Salida</label>
+          <select id="tipoMarcacion" name="tipoMarcacion" required>
+            <option value="ENTRADA">ENTRADA</option>
+            <option value="SALIDA">SALIDA</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-azul btn-full" id="btnRegistrar">
+          Registrar Marcación
+        </button>
+      </form>
+
+      <div id="alertaMarcacion" class="alerta" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- PANTALLA 3: CONSULTA PRIVADA DE SUS PROPIAS MARCACIONES -->
+    <section class="card oculto" id="pantallaConsulta">
+      <div class="card-title">
+        <span>Mis Marcaciones</span>
+      </div>
+      <p class="privacidad-nota">
+        Solo se muestran tus propios registros de entrada y salida asociados a tu documento y código.
+      </p>
+
+      <div class="tabla-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Documento</th>
+              <th>Nombres</th>
+              <th>Tipo</th>
+              <th>Fecha y Hora</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpoTabla">
+            <tr>
+              <td colspan="5" class="vacio">Ingresa tu clave para ver tus marcaciones.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbxc-WRtorZkTRbH2JTBUiE3jCuI20_w-I_V5W_OAROzVkK2-Fc6ahLx049sRmJLvp87fA/exec";
+    const STORAGE_KEY = "vidalife_asistencia_registros_v2";
+    const LOGO_URL = "https://www.image2url.com/r2/default/images/1796253289503-8851a3bf-d3b7-421e-b26d-e586d39b559f.png";
+    // Catálogo de personal por clave personal:
+    // clave: { codigo, documento, nombres }
+    const PERSONAL_AUTORIZADO = {
+      "VL1001": {
+        codigo: "VLI-001",
+        documento: "45123890",
+        nombres: "Pérez García Juan Carlos"
+      },
+      "VL1002": {
+        codigo: "VLI-002",
+        documento: "008745123",
+        nombres: "Rojas Mendoza María Elena"
+      },
+      "VL1003": {
+        codigo: "VLI-003",
+        documento: "72914560",
+        nombres: "Quispe Torres Luis Alberto"
+      }
+    };
+
+    let usuarioActual = null;
+
+    function activarRespaldoLogo() {
+      const img = document.getElementById("companyLogo");
+      const fallback = document.getElementById("logoFallback");
+      if (img) img.style.display = "none";
+      if (fallback) fallback.style.display = "flex";
+    }
+
+    (function initLogo() {
+      const img = document.getElementById("companyLogo");
+      if (img && img.src !== LOGO_URL) {
+        img.src = LOGO_URL;
+      }
+    })();
+
+    function actualizarReloj() {
+      const ahora = new Date();
+      const opcionesFecha = {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+      };
+      const fechaTexto = ahora.toLocaleDateString("es-PE", opcionesFecha);
+      document.getElementById("fechaActual").textContent =
+        fechaTexto.charAt(0).toUpperCase() + fechaTexto.slice(1);
+      document.getElementById("horaActual").textContent = ahora.toLocaleTimeString("es-PE");
+    }
+
+    actualizarReloj();
+    setInterval(actualizarReloj, 1000);
+
+    function normalizarClave(valor) {
+      return String(valor || "").trim().toUpperCase();
+    }
+
+    function normalizarDoc(valor) {
+      return String(valor || "").trim().replace(/\s+/g, "").toUpperCase();
+    }
+
+    function mostrarAlerta(elementoId, mensaje, esError) {
+      const el = document.getElementById(elementoId);
+      el.textContent = mensaje;
+      el.className = "alerta " + (esError ? "err" : "ok");
+    }
+
+    function limpiarAlerta(elementoId) {
+      const el = document.getElementById(elementoId);
+      el.textContent = "";
+      el.className = "alerta";
+    }
+
+    function obtenerUbicacionSilenciosa() {
+      return new Promise((resolve) => {
+        if (!navigator.geolocation) {
+          resolve({ lat: "", lng: "", precision: "", estado: "no_soportado" });
+          return;
+        }
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            resolve({
+              lat: pos.coords.latitude,
+              lng: pos.coords.longitude,
+              precision: pos.coords.accuracy,
+              estado: "ok"
+            });
+          },
+          () => {
+            resolve({ lat: "", lng: "", precision: "", estado: "no_disponible" });
+          },
+          {
+            enableHighAccuracy: true,
+            timeout: 8000,
+            maximumAge: 0
+          }
+        );
+      });
+    }
+
+    function leerRegistrosLocales() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function guardarRegistroLocal(registro) {
+      const lista = leerRegistrosLocales();
+      lista.unshift(registro);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
+    }
+
+    async function enviarAGoogleSheets(registro) {
+      if (!API_URL) return false;
+      const resp = await fetch(API_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(registro)
+      });
+      return resp !== null;
+    }
+
+    function escaparHtml(texto) {
+      return String(texto || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderizarTablaPropia(usuario, registros) {
+      const tbody = document.getElementById("cuerpoTabla");
+      if (!usuario) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" class="vacio">Ingresa tu clave para ver tus marcaciones.</td>
+          </tr>`;
+        return;
+      }
+
+      const docLimpio = normalizarDoc(usuario.documento);
+      const propios = registros.filter((r) => normalizarDoc(r.documento) === docLimpio);
+
+      if (propios.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" class="vacio">Aún no tienes marcaciones registradas para el documento ${escaparHtml(docLimpio)}.</td>
+          </tr>`;
+        return;
+      }
+
+      tbody.innerHTML = propios
+        .map((r) => {
+          const claseBadge = r.tipo === "SALIDA" ? "badge-salida" : "badge-entrada";
+          return `
+            <tr>
+              <td><strong>${escaparHtml(r.codigo)}</strong></td>
+              <td>${escaparHtml(r.documento)}</td>
+              <td>${escaparHtml(r.nombres)}</td>
+              <td><span class="badge ${claseBadge}">${escaparHtml(r.tipo)}</span></td>
+              <td>${escaparHtml(r.fechaHora)}</td>
+            </tr>`;
+        })
+        .join("");
+    }
+
+    function abrirSesionUsuario(datosUsuario) {
+      usuarioActual = datosUsuario;
+
+      document.getElementById("datoNombre").textContent = datosUsuario.nombres;
+      document.getElementById("datoDocumento").textContent = datosUsuario.documento;
+      document.getElementById("datoCodigo").textContent = datosUsuario.codigo;
+      document.getElementById("badgeCodigo").textContent = "COD: " + datosUsuario.codigo;
+
+      limpiarAlerta("alertaClave");
+      limpiarAlerta("alertaMarcacion");
+      document.getElementById("tipoMarcacion").value = "ENTRADA";
+
+      document.getElementById("pantallaClave").classList.add("oculto");
+      document.getElementById("pantallaMarcacion").classList.remove("oculto");
+      document.getElementById("pantallaConsulta").classList.remove("oculto");
+
+      renderizarTablaPropia(usuarioActual, leerRegistrosLocales());
+    }
+
+    function cerrarSesionUsuario() {
+      usuarioActual = null;
+      document.getElementById("clavePersonal").value = "";
+      limpiarAlerta("alertaMarcacion");
+      document.getElementById("pantallaMarcacion").classList.add("oculto");
+      document.getElementById("pantallaConsulta").classList.add("oculto");
+      document.getElementById("pantallaClave").classList.remove("oculto");
+      renderizarTablaPropia(null, []);
+    }
+
+    document.getElementById("formClave").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const claveIngresada = normalizarClave(document.getElementById("clavePersonal").value);
+      const encontrado = PERSONAL_AUTORIZADO[claveIngresada];
+
+      if (!encontrado) {
+        mostrarAlerta("alertaClave", "Clave personal no válida. Verifica tu clave e inténtalo de nuevo.", true);
+        return;
+      }
+
+      abrirSesionUsuario(encontrado);
+    });
+
+    document.getElementById("btnCambiarClave").addEventListener("click", () => {
+      cerrarSesionUsuario();
+    });
+
+    document.getElementById("formAsistencia").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!usuarioActual) {
+        mostrarAlerta("alertaMarcacion", "Primero debes ingresar con tu clave personal.", true);
+        return;
+      }
+
+      const btn = document.getElementById("btnRegistrar");
+      const tipo = document.getElementById("tipoMarcacion").value;
+
+      btn.disabled = true;
+      btn.textContent = "Registrando...";
+
+      const gps = await obtenerUbicacionSilenciosa();
+      const ahora = new Date();
+      const fechaHora = `${ahora.toLocaleDateString("es-PE")} ${ahora.toLocaleTimeString("es-PE")}`;
+
+      const registro = {
+        id: "REG-" + ahora.getTime(),
+        codigo: usuarioActual.codigo,
+        documento: usuarioActual.documento,
+        nombres: usuarioActual.nombres,
+        tipo,
+        fechaHora,
+        timestampIso: ahora.toISOString(),
+        gpsLat: gps.lat,
+        gpsLng: gps.lng,
+        gpsPrecision: gps.precision,
+        gpsEstado: gps.estado
+      };
+
+      guardarRegistroLocal(registro);
+
+      let sincronizado = false;
+      if (API_URL) {
+        try {
+          sincronizado = await enviarAGoogleSheets(registro);
+        } catch (err) {
+          sincronizado = false;
+        }
+      }
+
+      renderizarTablaPropia(usuarioActual, leerRegistrosLocales());
+
+      const msgExtra = API_URL
+        ? (sincronizado ? " y enviada a la hoja." : " (guardada en el equipo; sin conexión con la hoja).")
+        : ".";
+
+      mostrarAlerta(
+        "alertaMarcacion",
+        `${tipo} registrada para ${usuarioActual.nombres} (${usuarioActual.documento} · ${usuarioActual.codigo}) a las ${ahora.toLocaleTimeString("es-PE")}${msgExtra}`,
+        false
+      );
+
+      btn.disabled = false;
+      btn.textContent = "Registrar Marcación";
+    });
+  </script>
+</body>
+</html>
